@@ -7,21 +7,21 @@ import SectionHeading from "../Shared/SectionHeading";
 const ProjectCard = ({ title, description, image, url, tags }, i) => (
   <Reveal key={title} delay={(i % 3) * 100} as="article" className="card card-hover group flex flex-col overflow-hidden">
     <a href={url} target="_blank" rel="noreferrer" className="block" aria-label={`Open ${title} live site`}>
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-white/[0.06] bg-[var(--surface-2)]">
+      <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-surface-2">
         <img
           src={image}
           alt={`${title} screenshot`}
           loading="lazy"
           className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
-        <span className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-black/60 text-lg opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
+        <span className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-black/60 text-lg text-white opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
           <FiArrowUpRight />
         </span>
       </div>
     </a>
     <div className="flex flex-1 flex-col p-6">
       <h3 className="text-xl font-semibold">{title}</h3>
-      <p className="mt-2 flex-1 text-[15px] leading-relaxed text-[var(--muted)]">{description}</p>
+      <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{description}</p>
       <ul className="mt-5 flex flex-wrap gap-2">
         {tags.map((t) => (
           <li key={t} className="chip">
@@ -33,7 +33,7 @@ const ProjectCard = ({ title, description, image, url, tags }, i) => (
         href={url}
         target="_blank"
         rel="noreferrer"
-        className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-white/90 transition hover:text-white"
+        className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-fg/90 transition hover:text-fg"
       >
         Live site <FiArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </a>

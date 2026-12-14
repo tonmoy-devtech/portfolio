@@ -9,6 +9,15 @@
       content="Portfolio of Mehedi Hasan Tonmoy, a front-end developer from Bangladesh with 3.5+ years of experience in React, Next.js and the MERN stack."
     />
     <meta name="theme-color" content="#0b0b10" />
+    <script>
+      // Apply the saved (or system) theme before first paint so the page never flashes.
+      (function () {
+        var t;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Mehedi Hasan Tonmoy | Front-End Developer" />
     <meta property="og:description" content="React, Next.js and MERN stack developer from Dhaka, Bangladesh." />

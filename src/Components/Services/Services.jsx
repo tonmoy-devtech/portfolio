@@ -18,10 +18,10 @@ const Services = () => (
               <span className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-brand text-xl text-white shadow-lg shadow-purple-900/30">
                 <Icon />
               </span>
-              <span className="text-sm font-medium tabular-nums text-white/25">0{i + 1}</span>
+              <span className="text-sm font-medium tabular-nums text-fg/25">0{i + 1}</span>
             </div>
             <h3 className="text-xl font-semibold">{title}</h3>
-            <p className="mt-3 flex-1 leading-relaxed text-[var(--muted)]">{description}</p>
+            <p className="mt-3 flex-1 leading-relaxed text-muted">{description}</p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {tags.map((t) => (
                 <li key={t} className="chip">

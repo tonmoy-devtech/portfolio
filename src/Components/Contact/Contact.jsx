@@ -53,11 +53,11 @@ const Contact = () => {
             {CONTACT_ITEMS.map(({ icon: Icon, label, value, href }) => {
               const body = (
                 <>
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white/[0.05] text-xl text-white">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-soft text-xl text-fg">
                     <Icon />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-sm text-[var(--muted)]">{label}</span>
+                    <span className="block text-sm text-muted">{label}</span>
                     <span className="block break-words font-medium">{value}</span>
                   </span>
                 </>

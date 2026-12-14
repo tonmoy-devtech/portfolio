@@ -8,10 +8,10 @@ const SkillBar = ({ name, level, animate, index }) => (
   <div>
     <div className="mb-2 flex items-center justify-between text-sm sm:text-base">
       <span className="font-medium">{name}</span>
-      <span className="tabular-nums text-[var(--muted)]">{level}%</span>
+      <span className="tabular-nums text-muted">{level}%</span>
     </div>
     <div
-      className="h-2 overflow-hidden rounded-full bg-white/[0.07]"
+      className="h-2 overflow-hidden rounded-full bg-soft"
       role="progressbar"
       aria-label={name}
       aria-valuenow={level}
@@ -47,18 +47,18 @@ const About = () => {
             <div className="flex items-center justify-between px-2 pb-1 pt-4">
               <div>
                 <p className="font-semibold">{PROFILE.name}</p>
-                <p className="text-sm text-[var(--muted)]">{PROFILE.role}</p>
+                <p className="text-sm text-muted">{PROFILE.role}</p>
               </div>
-              <p className="flex items-center gap-1.5 text-sm text-[var(--muted)]">
+              <p className="flex items-center gap-1.5 text-sm text-muted">
                 <FiMapPin /> {PROFILE.location}
               </p>
             </div>
           </Reveal>
 
           <Reveal delay={100} className="flex flex-col">
-            <div className="space-y-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">
+            <div className="space-y-4 text-base leading-relaxed text-muted sm:text-lg">
               <p>
-                I&apos;m a front-end developer with <span className="font-medium text-white">3.5+ years of experience</span>{" "}
+                I&apos;m a front-end developer with <span className="font-medium text-fg">3.5+ years of experience</span>{" "}
                 building websites and web apps for clients and my own products. My focus is clean, reusable React
                 code and interfaces that feel fast on every device.
               </p>
@@ -76,7 +76,7 @@ const About = () => {
             </div>
 
             <div className="mt-8">
-              <p className="mb-3 text-sm font-medium uppercase tracking-wider text-[var(--muted)]">Also working with</p>
+              <p className="mb-3 text-sm font-medium uppercase tracking-wider text-muted">Also working with</p>
               <ul className="flex flex-wrap gap-2">
                 {TOOLS.map((t) => (
                   <li key={t} className="chip">

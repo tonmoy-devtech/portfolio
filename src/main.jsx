@@ -10,7 +10,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     <Toaster
       position="bottom-center"
       toastOptions={{
-        style: { background: "#1a1a23", color: "#ededf2", border: "1px solid rgba(255,255,255,0.08)" },
+        style: { background: "rgb(var(--surface-2))", color: "rgb(var(--fg))", border: "1px solid var(--line)" },
       }}
     />
   </React.StrictMode>

@@ -1,13 +1,31 @@
 import { useEffect, useState } from "react";
+import { FiMoon, FiSun } from "react-icons/fi";
 import { HiOutlineMenuAlt3, HiX } from "react-icons/hi";
 import { NAV_ITEMS, PROFILE } from "../../data";
+import useTheme from "../../hooks/useTheme";
+
+const ThemeToggle = ({ theme, onToggle }) => {
+  const isDark = theme === "dark";
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      className="icon-btn !h-10 !w-10"
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      title={isDark ? "Light mode" : "Dark mode"}
+    >
+      {isDark ? <FiSun /> : <FiMoon />}
+    </button>
+  );
+};
 
 const Navbar = () => {
   const [active, setActive] = useState("home");
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
-  // Solid background once the page is scrolled.
+  // Frosted background once the page is scrolled.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
@@ -39,17 +57,17 @@ const Navbar = () => {
   }, [open]);
 
   const linkClass = (item) =>
-    `relative px-1 py-2 capitalize transition-colors ${
-      active === item ? "text-white" : "text-[var(--muted)] hover:text-white"
-    }`;
+    `relative px-1 py-2 capitalize transition-colors ${active === item ? "text-fg" : "text-muted hover:text-fg"}`;
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || open ? "border-b border-white/[0.06] bg-[#0b0b10]/80 backdrop-blur-xl" : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
+        scrolled || open
+          ? "bg-bg/90 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.25)] backdrop-blur-xl backdrop-saturate-150"
+          : "bg-transparent"
       }`}
     >
-      <nav className="container-x flex h-16 items-center justify-between lg:h-20" aria-label="Main">
+      <nav className="container-x flex h-16 items-center justify-between gap-4 lg:h-20" aria-label="Main">
         <a href="#home" className="text-2xl font-semibold tracking-tight lg:text-[28px]">
           {PROFILE.shortName}
           <span className="text-gradient">.</span>
@@ -70,26 +88,28 @@ const Navbar = () => {
           ))}
         </ul>
 
-        <a href="#contact" className="btn-primary hidden !px-5 !py-2.5 text-sm md:inline-flex">
-          Let&apos;s talk
-        </a>
-
-        <button
-          type="button"
-          className="-mr-2 grid h-11 w-11 place-items-center rounded-full text-2xl md:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-        >
-          {open ? <HiX /> : <HiOutlineMenuAlt3 />}
-        </button>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <ThemeToggle theme={theme} onToggle={toggleTheme} />
+          <a href="#contact" className="btn-primary hidden !px-5 !py-2.5 text-sm md:inline-flex">
+            Let&apos;s talk
+          </a>
+          <button
+            type="button"
+            className="-mr-2 grid h-11 w-11 place-items-center rounded-full text-2xl md:hidden"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+          >
+            {open ? <HiX /> : <HiOutlineMenuAlt3 />}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile menu */}
       <div
         id="mobile-menu"
-        className={`md:hidden overflow-hidden transition-[max-height] duration-300 ${open ? "max-h-[420px]" : "max-h-0"}`}
+        className={`overflow-hidden transition-[max-height] duration-300 md:hidden ${open ? "max-h-[420px]" : "max-h-0"}`}
       >
         <ul className="container-x flex flex-col gap-1 pb-6 pt-2">
           {NAV_ITEMS.map((item) => (
@@ -98,7 +118,7 @@ const Navbar = () => {
                 href={`#${item}`}
                 onClick={() => setOpen(false)}
                 className={`block rounded-xl px-4 py-3 text-lg capitalize ${
-                  active === item ? "bg-white/[0.06] text-white" : "text-[var(--muted)]"
+                  active === item ? "bg-soft text-fg" : "text-muted"
                 }`}
               >
                 {item}

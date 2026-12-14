@@ -1,18 +1,20 @@
 /** @type {import('tailwindcss').Config} */
+const channel = (name) => `rgb(var(${name}) / <alpha-value>)`;
+
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  darkMode: ["selector", '[data-theme="dark"]'],
   theme: {
     extend: {
-      screens: {
-        "1000px": "1000px",
-        "1100px": "1100px",
-        "1200px": "1200px",
-        "1300px": "1300px",
-        "1500px": "1500px",
-        "1600px": "1600px",
-        "992px": "992px",
-        "800px": "800px",
-        "400px": "400px",
+      colors: {
+        bg: channel("--bg"),
+        surface: channel("--surface"),
+        "surface-2": channel("--surface-2"),
+        fg: channel("--fg"),
+        muted: channel("--muted"),
+        line: "var(--line)",
+        "line-strong": "var(--line-strong)",
+        soft: "var(--soft)",
       },
     },
   },

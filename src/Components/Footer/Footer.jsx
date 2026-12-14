@@ -1,58 +1,65 @@
-import { FaFacebook, FaGithub } from "react-icons/fa";
-import { FaLinkedin } from "react-icons/fa6";
-import "./Footer.css";
-const Footer = () => {
-  return (
-    <div className="flex flex-col items-center gap-[30px] md:mx-[10%] mx-[5%]">
-      <div className="w-full flex flex-col lg:flex-row justify-around">
-        <div className="flex flex-col gap-[30px]">
-          <div className="relative">
-            <h1 className="lg:text-[45px] text-[30px] font-medium">Tonmoy</h1>
-            <img
-              src="/assets/theme_pattern.svg"
-              className="absolute bottom-0 left-[115px] z-[-1] w-[70px] h-[15px] mb-2.5"
-            />
-          </div>
-          <p className="text-lg mb-5 lg:mb-0">
-            I am Mehedi Hasan Tonmoy, A passionate Front-End Developer from
-            Bangladesh.
-          </p>
-        </div>
-        <div className="lg:w-1/2 flex justify-center lg:justify-end gap-[30px]">
-          <a
-            href="https://www.facebook.com/mehedihasan.tonmoy.7161/"
-            target="_blank"
-            className="h-[50px]"
-          >
-            {" "}
-            <FaFacebook className="md:mt-10 text-4xl rounded-full hover:text-[#da7c25]" />
-          </a>
-          <a href="https://github.com/tonmoy3673" target="_blank">
-            {" "}
-            <FaGithub className="md:mt-10 text-4xl rounded-full hover:text-[#da7c25]" />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/mehedi-hasan-tonmoy/"
-            target="_blank"
-          >
-            {" "}
-            <FaLinkedin className="md:mt-10 text-4xl rounded-full hover:text-[#da7c25]" />
-          </a>
-        </div>
-      </div>
-      <hr className="bg-white"/>
-      <div className="flex lg:flex-row flex-col justify-between text-lg">
-        <p className="footer-bottom-left">
-          © 2024 Mehedi Hasan Tonmoy. All rights reserved.
+import { FaFacebookF, FaGithub, FaLinkedinIn } from "react-icons/fa6";
+import { FiArrowUp } from "react-icons/fi";
+import { NAV_ITEMS, PROFILE, SOCIALS } from "../../data";
+
+const SOCIAL_LINKS = [
+  { href: SOCIALS.github, label: "GitHub", icon: FaGithub },
+  { href: SOCIALS.linkedin, label: "LinkedIn", icon: FaLinkedinIn },
+  { href: SOCIALS.facebook, label: "Facebook", icon: FaFacebookF },
+];
+
+const Footer = () => (
+  <footer className="mt-8 border-t border-white/[0.06]">
+    <div className="container-x grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_auto] md:items-start">
+      <div>
+        <a href="#home" className="text-2xl font-semibold tracking-tight">
+          {PROFILE.shortName}
+          <span className="text-gradient">.</span>
+        </a>
+        <p className="mt-3 max-w-sm leading-relaxed text-[var(--muted)]">
+          {PROFILE.name}, a {PROFILE.role.toLowerCase()} from Bangladesh building modern, responsive web apps.
         </p>
-        <div className="flex gap-[30px] mb-10">
-          <p>Term of Services</p>
-          <p>Privacy Policy</p>
-          <p>Connect with me</p>
-        </div>
+      </div>
+
+      <nav aria-label="Footer">
+        <ul className="grid grid-cols-2 gap-x-8 gap-y-2 text-[var(--muted)]">
+          {NAV_ITEMS.map((item) => (
+            <li key={item}>
+              <a href={`#${item}`} className="capitalize transition hover:text-white">
+                {item}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div className="flex gap-3">
+        {SOCIAL_LINKS.map(({ href, label, icon: Icon }) => (
+          <a
+            key={label}
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={label}
+            className="grid h-11 w-11 place-items-center rounded-full border border-white/10 text-lg text-[var(--muted)] transition hover:border-white/30 hover:text-white"
+          >
+            <Icon />
+          </a>
+        ))}
       </div>
     </div>
-  );
-};
+
+    <div className="border-t border-white/[0.06]">
+      <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-sm text-[var(--muted)] sm:flex-row">
+        <p>
+          © {new Date().getFullYear()} {PROFILE.name}. All rights reserved.
+        </p>
+        <a href="#home" className="inline-flex items-center gap-1.5 transition hover:text-white">
+          Back to top <FiArrowUp />
+        </a>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;

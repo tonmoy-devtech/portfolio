@@ -1,106 +1,116 @@
+import { useState } from "react";
 import toast from "react-hot-toast";
-import "./Contact.css";
+import { FiMail, FiMapPin, FiPhone, FiSend } from "react-icons/fi";
+import { PROFILE } from "../../data";
+import Reveal from "../Shared/Reveal";
+import SectionHeading from "../Shared/SectionHeading";
+
+// Web3Forms public access key (safe to ship in the browser; it only allows sending to this inbox).
+const WEB3FORMS_KEY = "0feabc17-69c3-4689-adc2-4326df278ffa";
+
+const CONTACT_ITEMS = [
+  { icon: FiMail, label: "Email", value: PROFILE.email, href: `mailto:${PROFILE.email}` },
+  { icon: FiPhone, label: "Phone", value: PROFILE.phone, href: `tel:${PROFILE.phone}` },
+  { icon: FiMapPin, label: "Location", value: PROFILE.location },
+];
+
 const Contact = () => {
+  const [sending, setSending] = useState(false);
+
   const onSubmit = async (event) => {
     event.preventDefault();
-    const form = event.target;
-    const formData = new FormData(form);
-
-    formData.append("access_key", "0feabc17-69c3-4689-adc2-4326df278ffa");
-
-    const object = Object.fromEntries(formData);
-    const json = JSON.stringify(object);
-
-    const res = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: json,
-    }).then((res) => res.json());
-
-    if (res.success) {
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    setSending(true);
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ ...data, access_key: WEB3FORMS_KEY, subject: `Portfolio message from ${data.name}` }),
+      });
+      const json = await res.json();
+      if (!json.success) throw new Error(json.message || "Something went wrong.");
       form.reset();
-      toast.success("Email has been sent successfully!!");
+      toast.success("Thanks! Your message has been sent.");
+    } catch (error) {
+      toast.error(`Could not send your message. ${error.message || "Please try again or email me directly."}`);
+    } finally {
+      setSending(false);
     }
   };
 
   return (
-    <div id="contact" className="flex flex-col items-center justify-center gap-[80px] md:mx-[10%] mx-[5%] lg:my-[80px] my-10">
-      <div className="relative">
-        <h1 className="py-0 lg:px-[30px] lg:text-[60px] text-[40px]  font-semibold">
-          Contact
-        </h1>
-        <img
-          src="/assets/theme_pattern.svg"
-          className="absolute bottom-0 right-0 z-[-1] lg:w-[190px] w-[120px]"
+    <section id="contact" className="py-20 lg:py-28">
+      <div className="container-x">
+        <SectionHeading
+          eyebrow="Contact"
+          title="Let's work together"
+          subtitle="I'm currently available for new projects. Send me a message about anything you'd like to build and I'll get back to you soon."
         />
-      </div>
-      <div className="flex lg:flex-row flex-col justify-between lg:gap-[150px] gap-10">
-        <div className="lg:w-1/2 flex flex-col gap-[30px]">
-          <h1 className="lg:text-[51px] text-[35px] font-bold" style={{
-                background:
-                  "linear-gradient(270deg, #df8908 50%, #b415ff 100%)",
-                backgroundClip: "text",
-                webkitBackgroundClip: "text",
-                webkitTextFillColor: "transparent",
-              }}>Let's talk</h1>
-          <p className="text-lg leading-[32px] text-[#d8d8d8]">
-            I'm currently available to take on new projects, so feel free to
-            send me a message about anything that you want me to work on. You
-            can contact anytime.
-          </p>
-          <div className="flex flex-col gap-[30px] text-[#d8d8d8] text-xl">
-            <div className="flex items-center gap-5">
-              <img className="w-[30px]" src="/assets/mail_icon.svg" alt="email" />{" "}
-              <p>meheditonmoy917@gmail.com</p>
-            </div>
-            <div className="flex items-center gap-5">
-              <img className="w-[30px]" src="/assets/call_icon.svg" alt="phone" />{" "}
-              <p>+8801966527486</p>
-            </div>
-            <div className="flex items-center gap-5">
-              <img className="w-[30px]" src="/assets/location_icon.svg" />{" "}
-              <p>Dhaka, Bangladesh</p>
-            </div>
-          </div>
-        </div>
 
-        <div className="lg:w-1/2">
-          {/* ============ form part =========== */}
-          <form onSubmit={onSubmit} className="contact-right">
-            <label htmlFor="name">Your Name *</label>
-            <input
-              type="text"
-              placeholder="Enter your name"
-              name="name"
-              className="border-none w-full h-[58px] pl-5 rounded-sm text-[#a0a0a0] text-lg"
-              required
-            />
-            <label htmlFor="email">Your Email *</label>
-            <input
-              type="email"
-              placeholder="Enter your email"
-              name="email"
-              className="border-none w-full h-[58px] pl-5 rounded-sm text-[#a0a0a0] text-lg"
-              required
-            />
-            <label htmlFor="message">Write your message here</label>
-            <textarea
-              name="message"
-              rows="8"
-              placeholder="Enter your message"
-              required
-              className="border-none w-full p-2.5 rounded-sm text-[#a0a0a0] text-lg bg-[#32323c]"
-            ></textarea>
-            <button type="submit" className="contact-submit">
-              Submit Now
-            </button>
-          </form>
+        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+          <Reveal className="flex flex-col gap-4">
+            {CONTACT_ITEMS.map(({ icon: Icon, label, value, href }) => {
+              const body = (
+                <>
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white/[0.05] text-xl text-white">
+                    <Icon />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm text-[var(--muted)]">{label}</span>
+                    <span className="block break-words font-medium">{value}</span>
+                  </span>
+                </>
+              );
+              return href ? (
+                <a key={label} href={href} className="card card-hover flex items-center gap-4 p-5">
+                  {body}
+                </a>
+              ) : (
+                <div key={label} className="card flex items-center gap-4 p-5">
+                  {body}
+                </div>
+              );
+            })}
+          </Reveal>
+
+          <Reveal delay={100}>
+            <form onSubmit={onSubmit} className="card grid gap-5 p-6 sm:p-8">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <label className="grid gap-2 text-sm font-medium">
+                  Your name
+                  <input name="name" type="text" required autoComplete="name" placeholder="John Doe" className="input" />
+                </label>
+                <label className="grid gap-2 text-sm font-medium">
+                  Your email
+                  <input
+                    name="email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    placeholder="john@example.com"
+                    className="input"
+                  />
+                </label>
+              </div>
+              <label className="grid gap-2 text-sm font-medium">
+                Message
+                <textarea
+                  name="message"
+                  rows="6"
+                  required
+                  placeholder="Tell me a little about your project..."
+                  className="input resize-y"
+                />
+              </label>
+              <button type="submit" disabled={sending} className="btn-primary justify-self-start disabled:opacity-60">
+                {sending ? "Sending..." : "Send message"} <FiSend />
+              </button>
+            </form>
+          </Reveal>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

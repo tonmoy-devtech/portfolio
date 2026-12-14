@@ -1,12 +1,17 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import { Toaster } from 'react-hot-toast'
-import App from './App.jsx'
-import './index.css'
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { Toaster } from "react-hot-toast";
+import App from "./App.jsx";
+import "./index.css";
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <App />
-    <Toaster/>
-  </React.StrictMode>,
-)
+    <Toaster
+      position="bottom-center"
+      toastOptions={{
+        style: { background: "#1a1a23", color: "#ededf2", border: "1px solid rgba(255,255,255,0.08)" },
+      }}
+    />
+  </React.StrictMode>
+);

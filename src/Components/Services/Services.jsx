@@ -1,67 +1,39 @@
-import "./Services.css";
-const Services = () => {
-  return (
-    <div
-      id="services"
-      className="services flex flex-col items-center justify-center gap-[80px] md:mx-[10%] mx-[5%] lg:my-[80px]"
-    >
-      <div className="relative">
-        <h1 className="py-0 lg:px-[30px] lg:text-[60px] text-[40px]  font-semibold">
-          My Services
-        </h1>
-        <img
-          src="/assets/theme_pattern.svg"
-          className="absolute bottom-0 right-0 z-[-1] lg:w-[190px] w-[120px]"
-        />
-      </div>
+import { SERVICES } from "../../data";
+import Reveal from "../Shared/Reveal";
+import SectionHeading from "../Shared/SectionHeading";
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-[30px] justify-center items-center text-center ">
-        {services.map((service, i) => (
-          <div key={i} className="p-[30px] text-left flex flex-col gap-[10px] border-2 border-white rounded-[10px] h-[250px] hover:scale-[1.05] hover:border-[#ff00ff] hover:bg-[#3f0028] transition-all duration-300">
-            <h3>{i + 1}</h3>
-            <h1
-              className="text-[30px] font-extrabold"
-              style={{
-                background:
-                  "linear-gradient(270deg, #df8908 50%, #b415ff 100%)",
-                backgroundClip: "text",
-                webkitBackgroundClip: "text",
-                webkitTextFillColor: "transparent",
-              }}
-            >
-              {service.title}
-            </h1>
+const Services = () => (
+  <section id="services" className="py-20 lg:py-28">
+    <div className="container-x">
+      <SectionHeading
+        eyebrow="What I do"
+        title="Services"
+        subtitle="From a single landing page to a complete web application, here is how I can help."
+      />
 
-            <div className="flex items-center gap-2.5 py-2">
-              <p>Read More</p>
-              <img src="/assets/arrow_icon.svg" className="w-5" />
+      <div className="grid gap-6 md:grid-cols-3">
+        {SERVICES.map(({ icon: Icon, title, description, tags }, i) => (
+          <Reveal key={title} delay={i * 100} className="card card-hover group flex flex-col p-7">
+            <div className="mb-6 flex items-center justify-between">
+              <span className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-brand text-xl text-white shadow-lg shadow-purple-900/30">
+                <Icon />
+              </span>
+              <span className="text-sm font-medium tabular-nums text-white/25">0{i + 1}</span>
             </div>
-          </div>
+            <h3 className="text-xl font-semibold">{title}</h3>
+            <p className="mt-3 flex-1 leading-relaxed text-[var(--muted)]">{description}</p>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {tags.map((t) => (
+                <li key={t} className="chip">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         ))}
       </div>
     </div>
-  );
-};
+  </section>
+);
 
 export default Services;
-
-const services = [
-  {
-    id: 1,
-    title: "Web Development",
-    description:
-      "I build fast, scalable, and secure web applications using modern technologies such as React",
-  },
-  {
-    id: 2,
-    title: "Mobile App Development",
-    description:
-      "I build mobile applications for both Android and iOS using React Native and Flutter",
-  },
-  {
-    id: 3,
-    title: "E-commerce Development",
-    description:
-      "I build e-commerce websites and applications using Shopify and WooCommerce",
-  },
-];

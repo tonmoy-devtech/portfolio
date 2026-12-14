@@ -1,8 +1,30 @@
-# React + Vite
+# Mehedi Hasan Tonmoy — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of **Mehedi Hasan Tonmoy**, a front-end developer from Dhaka, Bangladesh (React, Next.js, MERN stack).
 
-Currently, two official plugins are available:
+**Live:** https://portfolio-master-two-livid.vercel.app/ · **GitHub:** https://github.com/tonmoy-devtech
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech
+
+- React 18 + Vite 5
+- Tailwind CSS 3
+- react-icons, react-hot-toast
+- Web3Forms for the contact form
+
+## Getting started
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/
+npm run lint
+```
+
+## Editing content
+
+All text, links, skills, services and projects live in [`src/data.js`](src/data.js) — update that file instead of the components.
+
+## Branches
+
+- `master` — production (deployed)
+- `development` — ongoing work; merge into `master` to release

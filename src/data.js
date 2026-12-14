@@ -64,6 +64,14 @@ export const SERVICES = [
 
 export const PROJECTS = [
   {
+    title: "National Anti-Human Trafficking Authority",
+    description:
+      "Official website of Bangladesh's National Initiative to Combat Human Trafficking and Smuggling of Migrants, under the Ministry of Home Affairs.",
+    image: "/assets/images/nata-moha-gov-bd.webp",
+    url: "https://nata.moha.gov.bd/",
+    tags: ["Government", "Bangla", "Responsive"],
+  },
+  {
     title: "RH Construction",
     description: "Business website for a US-based construction company, showcasing its services and past work.",
     image: "/assets/images/rhconstructionusa.webp",

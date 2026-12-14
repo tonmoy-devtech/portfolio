@@ -36,7 +36,19 @@ export const SKILLS = [
   { name: "MongoDB", level: 40 },
 ];
 
-export const TOOLS = ["Git & GitHub", "Firebase", "Vercel", "REST APIs", "JWT", "Figma", "Vite", "daisyUI"];
+export const TOOLS = [
+  "Redux",
+  "GraphQL",
+  "shadcn/ui",
+  "Git & GitHub",
+  "Firebase",
+  "Vercel",
+  "REST APIs",
+  "JWT",
+  "Figma",
+  "Vite",
+  "daisyUI",
+];
 
 export const SERVICES = [
   {
@@ -69,7 +81,7 @@ export const PROJECTS = [
       "Official website of Bangladesh's National Initiative to Combat Human Trafficking and Smuggling of Migrants, under the Ministry of Home Affairs.",
     image: "/assets/images/nata-moha-gov-bd.webp",
     url: "https://nata.moha.gov.bd/",
-    tags: ["Government", "Bangla", "Responsive"],
+    tags: ["Next.js", "Redux", "GraphQL", "shadcn/ui"],
   },
   {
     title: "RH Construction",

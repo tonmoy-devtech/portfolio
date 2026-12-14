@@ -29,8 +29,8 @@ export const SKILLS = [
   { name: "Tailwind CSS", level: 70 },
   { name: "Bootstrap", level: 90 },
   { name: "JavaScript", level: 70 },
-  { name: "React JS", level: 70 },
   { name: "Next JS", level: 80 },
+  { name: "React JS", level: 80 },
   { name: "Node JS", level: 50 },
   { name: "Express JS", level: 50 },
   { name: "MongoDB", level: 40 },
@@ -88,7 +88,7 @@ export const PROJECTS = [
     description: "Business website for a US-based construction company, showcasing its services and past work.",
     image: "/assets/images/rhconstructionusa.webp",
     url: "https://www.rhconstructionusa.com/",
-    tags: ["Client work", "Responsive"],
+    tags: ["Next.js", "Client work", "Responsive"],
   },
   {
     title: "Book-Berry",

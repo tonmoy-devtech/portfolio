@@ -2,7 +2,7 @@
 
 Personal portfolio of **Mehedi Hasan Tonmoy**, a front-end developer from Dhaka, Bangladesh (React, Next.js, MERN stack).
 
-**Live:** https://portfolio-master-two-livid.vercel.app/ · **GitHub:** https://github.com/tonmoy-devtech
+**Live:** https://tonmoy-portfolio-green.vercel.app/ · **GitHub:** https://github.com/tonmoy-devtech
 
 ## Tech
 

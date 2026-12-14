@@ -3,7 +3,7 @@ import { PROFILE, STATS } from "../../data";
 import SocialLinks from "../Shared/SocialLinks";
 
 const Hero = () => (
-  <section id="home" className="relative pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-40">
+  <section id="home" className="relative pb-8 pt-24 sm:pt-28 lg:pb-12 lg:pt-32">
     <div className="container-x grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
       <div className="order-2 text-center lg:order-1 lg:text-left">
         <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-soft px-4 py-1.5 text-sm text-muted">
@@ -35,7 +35,7 @@ const Hero = () => (
           <SocialLinks only={["GitHub", "LinkedIn"]} className="mt-2 sm:ml-2 sm:mt-0" />
         </div>
 
-        <dl className="mt-12 grid grid-cols-3 divide-x divide-line border-t border-line pt-8">
+        <dl className="mt-10 grid grid-cols-3 divide-x divide-line border-t border-line pt-8">
           {STATS.map((s) => (
             <div
               key={s.label}

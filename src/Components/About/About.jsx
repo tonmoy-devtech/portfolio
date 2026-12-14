@@ -30,7 +30,7 @@ const About = () => {
   const [skillsRef, skillsVisible] = useInView({ threshold: 0.2 });
 
   return (
-    <section id="about" className="py-20 lg:py-28">
+    <section id="about" className="py-12 lg:py-16">
       <div className="container-x">
         <SectionHeading eyebrow="About me" title="Turning ideas into polished web apps" />
 

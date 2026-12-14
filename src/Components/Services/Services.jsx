@@ -3,7 +3,7 @@ import Reveal from "../Shared/Reveal";
 import SectionHeading from "../Shared/SectionHeading";
 
 const Services = () => (
-  <section id="services" className="py-20 lg:py-28">
+  <section id="services" className="py-12 lg:py-16">
     <div className="container-x">
       <SectionHeading
         eyebrow="What I do"

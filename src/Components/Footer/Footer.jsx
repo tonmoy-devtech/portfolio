@@ -3,7 +3,7 @@ import { NAV_ITEMS, PROFILE } from "../../data";
 import SocialLinks from "../Shared/SocialLinks";
 
 const Footer = () => (
-  <footer className="mt-8 border-t border-line bg-surface/40">
+  <footer className="mt-6 border-t border-line bg-surface/40">
     <div className="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
       <div>
         <a href="#home" className="text-2xl font-semibold tracking-tight">

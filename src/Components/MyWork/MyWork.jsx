@@ -42,7 +42,7 @@ const ProjectCard = ({ title, description, image, url, tags }, i) => (
 );
 
 const MyWork = () => (
-  <section id="projects" className="py-20 lg:py-28">
+  <section id="projects" className="py-12 lg:py-16">
     <div className="container-x">
       <SectionHeading
         eyebrow="Portfolio"
@@ -52,7 +52,7 @@ const MyWork = () => (
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{PROJECTS.map(ProjectCard)}</div>
 
-      <Reveal className="mt-12 text-center">
+      <Reveal className="mt-8 text-center">
         <a href={SOCIALS.github} target="_blank" rel="noreferrer" className="btn-ghost">
           <FaGithub /> More on GitHub
         </a>

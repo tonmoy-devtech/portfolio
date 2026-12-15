@@ -1,6 +1,7 @@
 import { FiArrowRight, FiDownload } from "react-icons/fi";
 import { PROFILE, STATS } from "../../data";
 import SocialLinks from "../Shared/SocialLinks";
+import CountUp from "../Shared/CountUp";
 
 const Hero = () => (
   <section id="home" className="relative pb-8 pt-24 sm:pt-28 lg:pb-12 lg:pt-32">
@@ -35,14 +36,16 @@ const Hero = () => (
           <SocialLinks only={["GitHub", "LinkedIn"]} className="mt-2 sm:ml-2 sm:mt-0" />
         </div>
 
-        <dl className="mt-10 grid grid-cols-3 divide-x divide-line border-t border-line pt-8">
+        <dl className="mt-10 grid grid-cols-[repeat(3,auto)] justify-center divide-x divide-line border-t border-line pt-8 lg:justify-start">
           {STATS.map((s) => (
             <div
               key={s.label}
-              className="flex flex-col-reverse items-center px-2 text-center lg:items-start lg:px-0 lg:pr-6 lg:text-left [&:not(:first-child)]:lg:pl-6"
+              className="flex flex-col-reverse items-center px-3 text-center sm:px-6 lg:items-start lg:px-0 lg:pr-6 lg:text-left [&:not(:first-child)]:lg:pl-6"
             >
-              <dt className="text-xs uppercase tracking-wider text-muted sm:text-sm">{s.label}</dt>
-              <dd className="mb-1 text-3xl font-semibold text-gradient sm:text-4xl">{s.value}</dd>
+              <dt className="whitespace-nowrap text-[11px] uppercase tracking-wide text-muted sm:text-sm sm:tracking-wider">{s.label}</dt>
+              <dd className="mb-1 text-3xl font-semibold text-gradient sm:text-4xl">
+                <CountUp value={s.value} />
+              </dd>
             </div>
           ))}
         </dl>

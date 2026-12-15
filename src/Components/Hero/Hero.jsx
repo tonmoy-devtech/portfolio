@@ -40,9 +40,9 @@ const Hero = () => (
           {STATS.map((s) => (
             <div
               key={s.label}
-              className="flex flex-col-reverse items-center px-3 text-center sm:px-6 lg:items-start lg:px-0 lg:pr-6 lg:text-left [&:not(:first-child)]:lg:pl-6"
+              className="flex flex-col-reverse items-center px-2 text-center max-sm:first:pl-0 max-sm:last:pr-0 sm:px-6 lg:items-start lg:px-0 lg:pr-6 lg:text-left [&:not(:first-child)]:lg:pl-6"
             >
-              <dt className="whitespace-nowrap text-[11px] uppercase tracking-wide text-muted sm:text-sm sm:tracking-wider">{s.label}</dt>
+              <dt className="whitespace-nowrap text-[clamp(10px,3.3vw,12px)] text-muted sm:text-sm sm:uppercase sm:tracking-wider">{s.label}</dt>
               <dd className="mb-1 text-3xl font-semibold text-gradient sm:text-4xl">
                 <CountUp value={s.value} />
               </dd>

@@ -4,13 +4,13 @@ import SocialLinks from "../Shared/SocialLinks";
 
 const Footer = () => (
   <footer className="mt-6 border-t border-line bg-surface/40">
-    <div className="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div className="container-x grid gap-10 py-14 text-center md:grid-cols-[1.4fr_1fr_1fr] md:text-left">
       <div>
         <a href="#home" className="text-2xl font-semibold tracking-tight">
           {PROFILE.shortName}
           <span className="text-gradient">.</span>
         </a>
-        <p className="mt-3 max-w-sm leading-relaxed text-muted">
+        <p className="mx-auto mt-3 max-w-sm leading-relaxed text-muted md:mx-0">
           {PROFILE.name}, a {PROFILE.role.toLowerCase()} from Bangladesh building modern, responsive web apps.
         </p>
         <a
@@ -23,7 +23,7 @@ const Footer = () => (
 
       <nav aria-label="Footer">
         <p className="mb-4 text-sm font-semibold uppercase tracking-wider">Navigation</p>
-        <ul className="grid grid-cols-2 gap-x-8 gap-y-2.5 text-muted">
+        <ul className="mx-auto grid max-w-xs grid-cols-2 gap-x-8 gap-y-2.5 text-muted md:mx-0 md:max-w-none">
           {NAV_ITEMS.map((item) => (
             <li key={item}>
               <a href={`#${item}`} className="capitalize transition hover:text-fg">
@@ -36,7 +36,7 @@ const Footer = () => (
 
       <div>
         <p className="mb-4 text-sm font-semibold uppercase tracking-wider">Connect with me</p>
-        <SocialLinks />
+        <SocialLinks className="justify-center md:justify-start" />
         <p className="mt-4 text-sm text-muted">Open to freelance projects and full-time roles.</p>
       </div>
     </div>
